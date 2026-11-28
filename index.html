@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Corrida das Profissões 2026 - EEEP Napoleão Neves da Luz">
+  <title>Corrida das Profissões 2026</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="game-container">
+
+    <header class="game-header">
+      <p class="school-name">EEEP Napoleão Neves da Luz</p>
+      <h1>🏁 CORRIDA DAS PROFISSÕES 🏁</h1>
+      <p class="subtitle">Dois pilotos, uma pista e apenas um campeão!</p>
+    </header>
+
+    <section id="selectionScreen" class="screen selection-screen">
+      <h2>🏎️ Escolha seus pilotos!</h2>
+      <p class="instruction">Cada jogador deverá escolher um curso.</p>
+
+      <div class="players-selection">
+
+        <div class="player-card player-one">
+          <h3>🔴 JOGADOR 1</h3>
+          <label for="coursePlayer1">Escolha seu curso:</label>
+          <select id="coursePlayer1">
+            <option value="informatica">💻 Informática</option>
+            <option value="contabilidade">📊 Contabilidade</option>
+            <option value="agropecuaria">🌱 Agropecuária</option>
+            <option value="financas">💰 Finanças</option>
+            <option value="administracao">📋 Administração</option>
+          </select>
+          <p class="control-info">W acelera | S freia | D nitro</p>
+        </div>
+
+        <div class="player-card player-two">
+          <h3>🔵 JOGADOR 2</h3>
+          <label for="coursePlayer2">Escolha seu curso:</label>
+          <select id="coursePlayer2">
+            <option value="contabilidade">📊 Contabilidade</option>
+            <option value="informatica">💻 Informática</option>
+            <option value="agropecuaria">🌱 Agropecuária</option>
+            <option value="financas">💰 Finanças</option>
+            <option value="administracao">📋 Administração</option>
+          </select>
+          <p class="control-info">↑ acelera | ↓ freia | Shift direito: nitro</p>
+        </div>
+
+      </div>
+
+      <div class="race-rules">
+        <h3>🎮 Como jogar?</h3>
+        <p>Segure o botão de acelerar para ganhar velocidade.</p>
+        <p>Use o freio para diminuir a velocidade.</p>
+        <p>Use o nitro para conseguir um impulso extra!</p>
+      </div>
+
+      <p id="selectionMessage" aria-live="polite"></p>
+
+      <button id="startButton" class="main-button">
+        🏁 COMEÇAR CORRIDA
+      </button>
+    </section>
+
+    <section id="raceScreen" class="screen race-screen hidden">
+
+      <div class="race-information">
+        <div>
+          <h2>🔥 A CORRIDA COMEÇOU!</h2>
+          <p id="raceStatus">Preparem os motores!</p>
+        </div>
+        <div id="countdown" class="countdown">3</div>
+      </div>
+
+      <div class="race-track">
+
+        <div class="track-decoration">
+          <span>🏁</span>
+          <span>RETRO RACING</span>
+          <span>🏁</span>
+        </div>
+
+        <div class="finish-line">
+          <span>CHEGADA</span>
+        </div>
+
+        <div class="race-lane">
+          <div class="lane-info">
+            <strong id="player1Name">JOGADOR 1</strong>
+            <span id="player1Speed">0 km/h</span>
+          </div>
+
+          <div class="car" id="carPlayer1">
+            🏎️
+          </div>
+        </div>
+
+        <div class="race-lane">
+          <div class="lane-info">
+            <strong id="player2Name">JOGADOR 2</strong>
+            <span id="player2Speed">0 km/h</span>
+          </div>
+
+          <div class="car" id="carPlayer2">
+            🏎️
+          </div>
+        </div>
+
+      </div>
+
+      <div class="controls-panel">
+        <div>
+          <strong>🔴 JOGADOR 1</strong>
+          <p>W: acelerar | S: frear | D: nitro</p>
+        </div>
+        <div>
+          <strong>🔵 JOGADOR 2</strong>
+          <p>↑ acelerar | ↓ frear | Shift direito: nitro</p>
+        </div>
+      </div>
+
+      <div class="progress-area">
+        <p>Jogador 1</p>
+        <div class="progress-bar">
+          <div id="progress1" class="progress-fill red-fill"></div>
+        </div>
+
+        <p>Jogador 2</p>
+        <div class="progress-bar">
+          <div id="progress2" class="progress-fill blue-fill"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <section id="resultScreen" class="screen result-screen hidden">
+      <div class="result-content">
+        <p class="trophy">🏆</p>
+        <p class="result-label">GRANDE CAMPEÃO</p>
+        <h2 id="resultTitle">TEMOS UM VENCEDOR!</h2>
+        <p id="resultMessage"></p>
+
+        <div class="winner-car">🏎️💨</div>
+
+        <button id="restartButton" class="main-button">
+          🔄 JOGAR NOVAMENTE
+        </button>
+      </div>
+    </section>
+
+    <footer>
+      <p>EEEP Napoleão Neves da Luz</p>
+      <p>Feira das Profissões 2026 | Corrida das Profissões</p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
