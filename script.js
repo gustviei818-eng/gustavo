@@ -449,6 +449,7 @@ function resetGame() {
   carPlayer2.textContent = "🏎️";
 
   updateSelection();
+  updateCoursePreview();
 }
 
 function wait(milliseconds) {
