@@ -2,31 +2,31 @@ const courses = {
   informatica: {
     name: "Informática",
     icon: "💻",
-    image: "imagens/informatica.png",
+    image: "imagens/infor.png",
     color: "#e53935"
   },
   contabilidade: {
     name: "Contabilidade",
     icon: "📊",
-    image: "imagens/contabilidade.png",
+    image: "imagens/contabil.png",
     color: "#8c4ce7"
   },
   agropecuaria: {
     name: "Agropecuária",
     icon: "🌱",
-    image: "imagens/agropecuaria.png",
+    image: "imagens/agro.png",
     color: "#25a745"
   },
   financas: {
     name: "Finanças",
     icon: "💰",
-    image: "imagens/financas.png",
+    image: "imagens/finanças.png",
     color: "#f39219"
   },
   administracao: {
     name: "Administração",
     icon: "📋",
-    image: "imagens/administracao.png",
+    image: "imagens/Adm.pgn",
     color: "#1976d2"
   }
 };
