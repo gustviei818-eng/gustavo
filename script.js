@@ -20,7 +20,7 @@ const courses = {
   financas: {
     name: "Finanças",
     icon: "💰",
-    image: "imagens/finanças.png",
+    image: "imagens/financas.png",
     color: "#f39219"
   },
   administracao: {
