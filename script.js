@@ -38,6 +38,24 @@ const resultScreen = document.querySelector("#resultScreen");
 const coursePlayer1 = document.querySelector("#coursePlayer1");
 const coursePlayer2 = document.querySelector("#coursePlayer2");
 
+const previewPlayer1 = document.querySelector("#previewPlayer1");
+const previewPlayer2 = document.querySelector("#previewPlayer2");
+
+function updateCoursePreview() {
+  const course1 = courses[coursePlayer1.value];
+  const course2 = courses[coursePlayer2.value];
+
+  previewPlayer1.src = course1.image;
+  previewPlayer1.alt = course1.name;
+
+  previewPlayer2.src = course2.image;
+  previewPlayer2.alt = course2.name;
+}
+
+coursePlayer1.addEventListener("change", updateCoursePreview);
+coursePlayer2.addEventListener("change", updateCoursePreview);
+
+updateCoursePreview();
 const startButton = document.querySelector("#startButton");
 const restartButton = document.querySelector("#restartButton");
 const selectionMessage = document.querySelector("#selectionMessage");
