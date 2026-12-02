@@ -212,14 +212,19 @@ function configureCars() {
   const p1 = players[0];
   const p2 = players[1];
 
-  carPlayer1.className =
-    `car ${p1.courseId}`;
+  carPlayer1.className = `car ${p1.courseId}`;
+  carPlayer2.className = `car ${p2.courseId}`;
 
-  carPlayer2.className =
-    `car ${p2.courseId}`;
+  const img1 = document.createElement("img");
+  img1.src = p1.course.image;
+  img1.alt = p1.course.name;
 
-  carPlayer1.textContent = p1.course.icon;
-  carPlayer2.textContent = p2.course.icon;
+  const img2 = document.createElement("img");
+  img2.src = p2.course.image;
+  img2.alt = p2.course.name;
+
+  carPlayer1.replaceChildren(img1);
+  carPlayer2.replaceChildren(img2);
 
   player1Name.textContent =
     `J1 - ${p1.course.name.toUpperCase()}`;
