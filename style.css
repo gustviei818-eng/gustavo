@@ -484,9 +484,13 @@ footer {
     font-size: 1.1rem;
   }
 
-  .countdown {
+    .countdown {
     font-size: 2.5rem;
-    .course-preview {
+  }
+}
+
+/* Imagens dos cursos na seleção */
+.course-preview {
   display: block;
   width: 120px;
   height: 120px;
@@ -494,5 +498,11 @@ footer {
   margin: 15px auto;
   border-radius: 12px;
 }
-  }
+
+/* Imagens dentro dos carros */
+.car img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
