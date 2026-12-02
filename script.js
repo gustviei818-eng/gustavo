@@ -26,7 +26,7 @@ const courses = {
   administracao: {
     name: "Administração",
     icon: "📋",
-    image: "imagens/Adm.pgn",
+    image: "imagens/Adm.png",
     color: "#1976d2"
   }
 };
