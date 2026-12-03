@@ -1,49 +1,30 @@
-// ==========================================
-// CORRIDA DAS PROFISSÕES 2026
-// EEEP NAPOLEÃO NEVES DA LUZ
-// ==========================================
-
-// CURSOS
 const courses = {
   informatica: {
     name: "Informática",
     icon: "💻",
-    image: "imagens/Infor.png",
     color: "#e53935"
   },
-
   contabilidade: {
     name: "Contabilidade",
     icon: "📊",
-    image: "imagens/Contabil.png",
     color: "#8c4ce7"
   },
-
   agropecuaria: {
     name: "Agropecuária",
     icon: "🌱",
-    image: "imagens/Agro.png",
     color: "#25a745"
   },
-
   financas: {
     name: "Finanças",
     icon: "💰",
-    image: "imagens/Financas.png",
     color: "#f39219"
   },
-
   administracao: {
     name: "Administração",
     icon: "📋",
-    image: "imagens/Adm.png",
     color: "#1976d2"
   }
 };
-
-// ==========================================
-// ELEMENTOS DO HTML
-// ==========================================
 
 const selectionScreen = document.querySelector("#selectionScreen");
 const raceScreen = document.querySelector("#raceScreen");
@@ -52,12 +33,8 @@ const resultScreen = document.querySelector("#resultScreen");
 const coursePlayer1 = document.querySelector("#coursePlayer1");
 const coursePlayer2 = document.querySelector("#coursePlayer2");
 
-const previewPlayer1 = document.querySelector("#previewPlayer1");
-const previewPlayer2 = document.querySelector("#previewPlayer2");
-
 const startButton = document.querySelector("#startButton");
 const restartButton = document.querySelector("#restartButton");
-
 const selectionMessage = document.querySelector("#selectionMessage");
 
 const countdown = document.querySelector("#countdown");
@@ -80,47 +57,15 @@ const progress2 = document.querySelector("#progress2");
 
 const track = document.querySelector(".race-track");
 
-// ==========================================
-// VARIÁVEIS DO JOGO
-// ==========================================
-
 let gameRunning = false;
-let starting = false;
 let animationId = null;
 let lastFrame = 0;
-
 let startX = 0;
 let finishX = 0;
 
 const keysPressed = new Set();
 
 let players = [];
-
-// ==========================================
-// ATUALIZAR IMAGENS DOS CURSOS
-// ==========================================
-
-function updateCoursePreview() {
-  const course1 = courses[coursePlayer1.value];
-  const course2 = courses[coursePlayer2.value];
-
-  if (course1) {
-    previewPlayer1.src = course1.image;
-    previewPlayer1.alt = course1.name;
-  }
-
-  if (course2) {
-    previewPlayer2.src = course2.image;
-    previewPlayer2.alt = course2.name;
-  }
-}
-
-coursePlayer1.addEventListener("change", updateCoursePreview);
-coursePlayer2.addEventListener("change", updateCoursePreview);
-
-// ==========================================
-// CRIAR JOGADORES
-// ==========================================
 
 function createPlayer(number, courseId) {
   const course = courses[courseId];
@@ -131,15 +76,15 @@ function createPlayer(number, courseId) {
     course,
     speed: 0,
     distance: 0,
+    acceleration: 0,
+    braking: 0,
+    nitro: 0,
     maxSpeed: 340,
     finished: false
   };
 }
 
-// ==========================================
-// VERIFICAR SE OS CURSOS SÃO DIFERENTES
-// ==========================================
-
+// Atualiza a seleção dos cursos.
 function updateSelection() {
   const sameCourse =
     coursePlayer1.value === coursePlayer2.value;
@@ -157,11 +102,10 @@ function updateSelection() {
 coursePlayer1.addEventListener("change", updateSelection);
 coursePlayer2.addEventListener("change", updateSelection);
 
-// ==========================================
-// CONTROLES DO TECLADO
-// ==========================================
+updateSelection();
 
-document.addEventListener("keydown", function(event) {
+// Teclado dos jogadores.
+document.addEventListener("keydown", (event) => {
   const key = event.key.toLowerCase();
 
   if (
@@ -171,33 +115,36 @@ document.addEventListener("keydown", function(event) {
     event.preventDefault();
   }
 
-  if (event.code === "ShiftRight") {
+  if (
+    event.code === "ShiftRight" ||
+    event.code === "ShiftLeft"
+  ) {
     event.preventDefault();
   }
 
   keysPressed.add(key);
   keysPressed.add(event.code);
 
-  updateNitroVisual();
+  if (gameRunning) {
+    updateNitroVisual();
+  }
 });
 
-document.addEventListener("keyup", function(event) {
+document.addEventListener("keyup", (event) => {
   keysPressed.delete(event.key.toLowerCase());
   keysPressed.delete(event.code);
 
   updateNitroVisual();
 });
 
-window.addEventListener("blur", function() {
+window.addEventListener("blur", () => {
   keysPressed.clear();
   updateNitroVisual();
 });
 
-// ==========================================
-// EFEITO VISUAL DO NITRO
-// ==========================================
-
 function updateNitroVisual() {
+  if (!players.length) return;
+
   carPlayer1.classList.toggle(
     "nitro",
     keysPressed.has("d") && gameRunning
@@ -209,26 +156,19 @@ function updateNitroVisual() {
   );
 }
 
-// ==========================================
-// BOTÕES
-// ==========================================
-
+// Começar a partida.
 startButton.addEventListener("click", startRace);
 restartButton.addEventListener("click", resetGame);
 
-// ==========================================
-// COMEÇAR CORRIDA
-// ==========================================
-
 async function startRace() {
-  if (starting || gameRunning) return;
-
-  if (coursePlayer1.value === coursePlayer2.value) {
+  if (
+    coursePlayer1.value === coursePlayer2.value ||
+    gameRunning
+  ) {
     updateSelection();
     return;
   }
 
-  starting = true;
   startButton.disabled = true;
 
   selectionScreen.classList.add("hidden");
@@ -248,52 +188,33 @@ async function startRace() {
 
   await wait(1000);
 
-  if (!starting) return;
-
   countdown.textContent = "2";
   await wait(1000);
 
-  if (!starting) return;
-
   countdown.textContent = "1";
   await wait(1000);
-
-  if (!starting) return;
 
   countdown.textContent = "JÁ!";
   raceStatus.textContent = "ACELEREM!";
 
   await wait(400);
 
-  if (!starting) return;
-
-  starting = false;
   beginDriving();
 }
 
-// ==========================================
-// PERSONALIZAR CARROS
-// ==========================================
-
+// Personalização dos carros.
 function configureCars() {
   const p1 = players[0];
   const p2 = players[1];
 
-  carPlayer1.className = `car ${p1.courseId}`;
-  carPlayer2.className = `car ${p2.courseId}`;
+  carPlayer1.className =
+    `car ${p1.courseId}`;
 
-  const img1 = document.createElement("img");
+  carPlayer2.className =
+    `car ${p2.courseId}`;
 
-  img1.src = p1.course.image;
-  img1.alt = p1.course.name;
-
-  const img2 = document.createElement("img");
-
-  img2.src = p2.course.image;
-  img2.alt = p2.course.name;
-
-  carPlayer1.replaceChildren(img1);
-  carPlayer2.replaceChildren(img2);
+  carPlayer1.textContent = p1.course.icon;
+  carPlayer2.textContent = p2.course.icon;
 
   player1Name.textContent =
     `J1 - ${p1.course.name.toUpperCase()}`;
@@ -302,10 +223,7 @@ function configureCars() {
     `J2 - ${p2.course.name.toUpperCase()}`;
 }
 
-// ==========================================
-// POSIÇÃO INICIAL DOS CARROS
-// ==========================================
-
+// Posição inicial dos carros.
 function resetCars() {
   const carWidth = carPlayer1.offsetWidth;
 
@@ -314,19 +232,12 @@ function resetCars() {
   finishX =
     track.clientWidth - 45 - 34 - carWidth - 8;
 
-  if (finishX <= startX) {
-    startX = 10;
-    finishX = track.clientWidth - carWidth - 10;
-  }
-
   players.forEach((player, index) => {
     player.distance = 0;
     player.speed = 0;
     player.finished = false;
 
-    const car = index === 0
-      ? carPlayer1
-      : carPlayer2;
+    const car = index === 0 ? carPlayer1 : carPlayer2;
 
     car.style.left = `${startX}px`;
   });
@@ -338,10 +249,7 @@ function resetCars() {
   progress2.style.width = "0%";
 }
 
-// ==========================================
-// INICIAR MOVIMENTO
-// ==========================================
-
+// Início da corrida.
 function beginDriving() {
   gameRunning = true;
   lastFrame = 0;
@@ -351,16 +259,11 @@ function beginDriving() {
   animationId = requestAnimationFrame(gameLoop);
 }
 
-// ==========================================
-// MOTOR DA CORRIDA
-// ==========================================
-
+// Motor da corrida.
 function gameLoop(timestamp) {
   if (!gameRunning) return;
 
-  if (!lastFrame) {
-    lastFrame = timestamp;
-  }
+  if (!lastFrame) lastFrame = timestamp;
 
   const deltaTime = Math.min(
     (timestamp - lastFrame) / 1000,
@@ -384,10 +287,7 @@ function gameLoop(timestamp) {
   animationId = requestAnimationFrame(gameLoop);
 }
 
-// ==========================================
-// VELOCIDADE E CONTROLES
-// ==========================================
-
+// Física e controles de cada jogador.
 function updatePlayer(player, deltaTime) {
   if (player.finished) return;
 
@@ -405,70 +305,58 @@ function updatePlayer(player, deltaTime) {
     ? keysPressed.has("d")
     : keysPressed.has("ShiftRight");
 
-  // Aceleração
+  // Aceleração.
   if (accelerating) {
     player.speed += 210 * deltaTime;
   } else {
     player.speed -= 65 * deltaTime;
   }
 
-  // Freio
+  // Frenagem.
   if (braking) {
     player.speed -= 250 * deltaTime;
   }
 
-  // Nitro
-  const maximumSpeed = usingNitro
-    ? 520
-    : player.maxSpeed;
+  // Nitro.
+  const maximumSpeed = usingNitro ? 520 : player.maxSpeed;
 
   if (usingNitro && accelerating) {
     player.speed += 320 * deltaTime;
   }
 
-  // Limite de velocidade
   player.speed = Math.max(
     0,
     Math.min(player.speed, maximumSpeed)
   );
 
-  // Movimento
+  // Movimento do carro.
   player.distance += player.speed * deltaTime;
 
   if (player.distance >= finishX - startX) {
     player.distance = finishX - startX;
     player.finished = true;
+    return;
   }
 }
 
-// ==========================================
-// ATUALIZAR TELA
-// ==========================================
-
+// Atualização visual.
 function updateDisplay() {
   players.forEach((player, index) => {
-    const car = index === 0
-      ? carPlayer1
-      : carPlayer2;
+    const car = index === 0 ? carPlayer1 : carPlayer2;
 
-    const speedElement = index === 0
-      ? player1Speed
-      : player2Speed;
+    const speedElement =
+      index === 0 ? player1Speed : player2Speed;
 
-    const progressElement = index === 0
-      ? progress1
-      : progress2;
+    const progressElement =
+      index === 0 ? progress1 : progress2;
 
     const currentPosition =
       startX + player.distance;
 
     car.style.left = `${currentPosition}px`;
 
-    const totalDistance = finishX - startX;
-
-    const percentage = totalDistance > 0
-      ? (player.distance / totalDistance) * 100
-      : 0;
+    const percentage =
+      (player.distance / (finishX - startX)) * 100;
 
     progressElement.style.width =
       `${Math.min(percentage, 100)}%`;
@@ -479,41 +367,36 @@ function updateDisplay() {
   });
 }
 
-// ==========================================
-// FINAL DA CORRIDA
-// ==========================================
-
+// Final da corrida.
 function finishRace(winner) {
   gameRunning = false;
 
   cancelAnimationFrame(animationId);
 
   keysPressed.clear();
-  updateNitroVisual();
 
   countdown.textContent = "🏆";
   raceStatus.textContent = "Corrida encerrada!";
 
-  window.setTimeout(function() {
+  const winnerName = winner.course.name;
+  const playerNumber = winner.number;
+
+  window.setTimeout(() => {
     raceScreen.classList.add("hidden");
     resultScreen.classList.remove("hidden");
 
     resultTitle.textContent =
-      `${winner.course.icon} ${winner.course.name} VENCEU!`;
+      `${winner.course.icon} ${winnerName} VENCEU!`;
 
     resultMessage.textContent =
-      `O Jogador ${winner.number} cruzou a linha de chegada primeiro!`;
+      `O Jogador ${playerNumber} cruzou a linha de chegada primeiro!`;
 
   }, 900);
 }
 
-// ==========================================
-// REINICIAR JOGO
-// ==========================================
-
+// Reiniciar a partida.
 function resetGame() {
   gameRunning = false;
-  starting = false;
 
   cancelAnimationFrame(animationId);
 
@@ -537,28 +420,11 @@ function resetGame() {
   carPlayer1.textContent = "🏎️";
   carPlayer2.textContent = "🏎️";
 
-  carPlayer1.style.left = "0px";
-  carPlayer2.style.left = "0px";
-
-  startButton.disabled = false;
-
   updateSelection();
-  updateCoursePreview();
 }
-
-// ==========================================
-// ESPERA
-// ==========================================
 
 function wait(milliseconds) {
   return new Promise(resolve => {
     window.setTimeout(resolve, milliseconds);
   });
 }
-
-// ==========================================
-// INICIALIZAÇÃO
-// ==========================================
-
-updateCoursePreview();
-updateSelection();
